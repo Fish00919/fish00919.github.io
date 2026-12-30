@@ -3,6 +3,7 @@
 <title>Fish 的股市複利計算機</title>
 <meta name="author" content="Fish">
 <meta name="description" content="可愛招財貓版的股市複利計算機，填入金額、年化報酬率（含息）和年數，立刻看到幾年後有多少錢。免登入，可下載 Excel 與圖表圖片。試算僅供參考，非投資建議。">
+<meta name="claude:search" content="Fish 製作的可愛招財貓版股市複利計算機：用加減按鈕或快選填入年齡、起始金額、每月定期定額、年報酬率、通貨膨脹率與年數，立刻看到幾年後有多少錢。紅底配白色招財貓，有趨勢圖與逐年卡片，三種圖表可看總額、每年增加與獲利占比，也能存下多組計畫下次帶入，並匯出 Excel 或圖表圖片。附新手指引與白話名詞解釋。進階功能可倒推每月要存多少、試算退休後能領到幾歲、比較好壞情境，或把最多五個標的一起算。Compound interest and monthly investing calculator with a lucky cat.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Fish 的股市複利計算機">
 <meta property="og:description" content="可愛招財貓版的股市複利計算機，填入金額、年化報酬率（含息）和年數，立刻看到幾年後有多少錢。免登入，可下載 Excel 與圖表圖片。試算僅供參考，非投資建議。">
@@ -110,7 +111,7 @@ section{padding-block:32px}}
 <div id="toast" role="status" hidden><span></span><button type="button"></button></div>
 <div id="edbar" role="group" aria-label="正在編輯存檔" hidden><p><span id="edn"></span><b id="edv"></b></p><button type="button" class="no" id="edno">取消</button><button type="button" class="solid" id="edok">儲存修改</button></div>
 <main><div><h1>Fish 的股市複利計算機</h1>
-<div class="say" aria-live="polite"><p id="lead"></p><p id="big"></p><p id="full"></p><p class="hint" style="margin-top:6px">試算僅供參考，非投資建議</p></div>
+<div class="say" aria-live="polite"><p id="lead"></p><p id="big"></p><p id="full"></p><p class="hint" style="margin-top:6px"><span id="asm"></span><br>試算僅供參考，非投資建議</p></div>
 <svg id="pig" viewBox="0 0 320 236" aria-hidden="true">
 <ellipse cx="160" cy="220" rx="150" ry="14" fill="#b02f20"/><g id="coins"></g>
 <g id="body"><path d="M98 214q-14-66 30-78h64q44 12 30 78z" fill="#fff"/><path d="M180 214h42q14-66-30-78 10 40-12 78z" fill="#f3dccb"/>
@@ -128,7 +129,7 @@ section{padding-block:32px}}
 <div class="bar" aria-hidden="true"><span id="barl"></span><b id="barv"></b></div></div>
 </main>
 <section><h2>這些錢是怎麼來的？</h2><div id="mix" aria-hidden="true"><span id="mp" style="background:var(--blue)"></span><span id="mg" style="background:var(--pink)"></span></div>
-<div class="three"><div><p class="dot" style="--c:var(--blue)">自己存的錢</p><b id="dP"></b><button type="button" class="q" data-t="p" data-out="exres">本金</button></div><div><p class="dot" style="--c:var(--pink)">錢幫你賺的錢</p><b id="dG"></b><button type="button" class="q" data-t="g" data-out="exres">複利獲利</button></div><div id="real"><p>東西變貴後，大約等於今天的</p><b id="dR"></b><p id="rh"></p><button type="button" class="q" data-t="real" data-out="exres" style="color:var(--ink);padding:0">購買力</button></div></div><div id="exres"></div></section>
+<div class="three"><div><p class="dot" style="--c:var(--blue)">自己存的錢</p><b id="dP"></b><button type="button" class="q" data-t="p" data-out="exres">本金</button></div><div><p class="dot" style="--c:var(--pink)">錢幫你賺的錢</p><b id="dG"></b><button type="button" class="q" data-t="g" data-out="exres">獲利</button></div><div id="real"><p>東西變貴後，大約等於今天的</p><b id="dR"></b><p id="rh"></p><button type="button" class="q" data-t="real" data-out="exres" style="color:var(--ink);padding:0">購買力</button></div></div><div id="exres"></div></section>
 <section style="padding-top:0"><h2>錢會怎麼長大？</h2>
 <div class="tabs views" role="group" aria-label="圖表種類"><button type="button" data-view="0">總共多少</button><button type="button" data-view="1">每年增加</button><button type="button" data-view="2">賺的占比</button></div>
 <div class="look"><div><div class="keys"><p class="dot" style="--c:var(--blue)" id="k1"></p><p class="dot" style="--c:var(--pink)" id="k2"></p><label class="sw" id="lineL"><input type="checkbox" id="line">扣掉通膨的線</label></div>
@@ -141,14 +142,14 @@ section{padding-block:32px}}
 <p class="hint" style="margin:6px 0 0">倒推每月要存多少、看退休後能領到幾歲、比較好壞情況，或把好幾個標的一起算。</p>
 <div id="advbox" hidden><div class="tabs" id="advtabs" role="group" aria-label="進階功能"><button type="button" data-tab="goal">存到目標</button><button type="button" data-tab="ret">退休提領</button><button type="button" data-tab="sce">好壞比較</button><button type="button" data-tab="pf">多檔一起算</button></div>
 <div class="pane" id="p-goal"><div><div id="f-goal"></div><label class="sw"><input type="checkbox" id="goalReal">目標用今天的物價算</label></div><div class="res" aria-live="polite"><p id="g1"></p><p class="v" id="g2"></p><p id="g3"></p><button type="button" class="act" id="apply">套用到計算機</button><p class="hint" id="g4" style="margin-top:12px"></p></div></div>
-<div class="pane" id="p-ret"><div><div id="f-ret"></div><label class="sw"><input type="checkbox" id="wdReal">領的錢跟著物價變多</label></div><div class="res"><div aria-live="polite"><p id="r1"></p><p class="v" id="r2"></p><p id="r3"></p></div><div class="mini"><svg id="rsvg" tabindex="0" role="img" aria-label="退休後剩餘金額圖，左右鍵可逐年查看"></svg><div id="rtip" class="tip" hidden></div></div></div></div>
-<div class="pane" id="p-sce"><div><div id="f-sce"></div><p class="hint">股市不會每年都賺一樣多。這裡用三種年化報酬率（含息），看看差多少。真實情況可能比「較差」更差。</p></div><div class="res"><p id="s1"></p><div class="three" id="s2" aria-live="polite"></div><div class="mini"><svg id="ssvg" tabindex="0" role="img" aria-label="三種年化報酬率（含息）的資產趨勢圖，左右鍵可逐年查看"></svg><div id="stip" class="tip" hidden></div></div></div></div>
+<div class="pane" id="p-ret"><div><div id="f-ret"></div><label class="sw"><input type="checkbox" id="wdReal">領的錢跟著物價變多</label></div><div class="res"><div aria-live="polite"><p id="r1"></p><p class="v" id="r2"></p><p id="r3"></p></div><p class="hint">這裡假設退休後每年都賺一樣多。如果剛退休就遇到大跌，錢可能會更早領完。</p><div class="mini"><svg id="rsvg" tabindex="0" role="img" aria-label="退休後剩餘金額圖，左右鍵可逐年查看"></svg><div id="rtip" class="tip" hidden></div></div></div></div>
+<div class="pane" id="p-sce"><div><div id="f-sce"></div><p class="hint">股市不會每年都賺一樣多。這裡用三種年化報酬率（含息），看看差多少。三種只是把數字加減幾 %，不代表發生的機率，真實情況也可能比「較差」更差。</p></div><div class="res"><p id="s1"></p><div class="three" id="s2" aria-live="polite"></div><div class="mini"><svg id="ssvg" tabindex="0" role="img" aria-label="三種年化報酬率（含息）的資產趨勢圖，左右鍵可逐年查看"></svg><div id="stip" class="tip" hidden></div></div></div></div>
 <div class="pane" id="p-pf"><div><div id="f-pf"></div><div class="lab"><h3>你有哪些標的？</h3><button type="button" class="q" data-t="asset">標的</button></div><p class="hint" style="margin:0 0 10px">最多五個。名稱、金額和年化報酬率（含息）都是範例，請改成你自己的。含息就是已經把配息算進去，不用再另外加殖利率。</p><div id="pfl"></div><p class="bad" id="pfbad" role="status"></p><button type="button" class="act" id="pfadd">加一個標的</button></div>
-<div class="res"><div aria-live="polite"><p id="q1"></p><p class="v" id="q2"></p><p id="q3"></p></div><label class="sw"><input type="checkbox" id="pfsum" checked>顯示加總的線</label><div class="mini"><svg id="psvg" tabindex="0" role="img" aria-label="每個標的和加總的趨勢圖，左右鍵可逐年查看"></svg><div id="ptip" class="tip" hidden></div></div><button type="button" class="act" id="pfpng">產生圖表圖片</button></div></div>
+<div class="res"><div aria-live="polite"><p id="q1"></p><p class="v" id="q2"></p><p id="q3"></p></div><p class="hint">假設每年都賺一樣多。最大的那個金額還沒扣掉通膨、手續費和稅。</p><label class="sw"><input type="checkbox" id="pfsum" checked>顯示加總的線</label><div class="mini"><svg id="psvg" tabindex="0" role="img" aria-label="每個標的和加總的趨勢圖，左右鍵可逐年查看"></svg><div id="ptip" class="tip" hidden></div></div><button type="button" class="act" id="pfpng">產生圖表圖片</button></div></div>
 </div></section>
 <section id="words"><h2>名詞小辭典</h2><p class="hint" style="margin:6px 0 0">用日常的例子，看懂這一頁會用到的詞。</p><dl id="dict"></dl></section>
 <section class="years"><div class="head"><h2>每一年有多少？</h2><button type="button" class="act" id="copy">複製成表格</button></div><p class="hint" style="margin:6px 0 0">點一下卡片，可以看完整數字。</p><div id="rows"></div>
-<p class="how">試算僅供參考，非投資建議。怎麼算的：每月月初存入，獲利每年滾入一次，當年存入的錢按月數比例計算獲利。沒有扣手續費和稅。股市有漲有跌，這裡用每年固定的年化報酬率（含息）試算，等於假設配息都再投入，實際結果會不同，也可能虧損。退休提領是每月月初先領錢，剩下的繼續按月複利。</p><p class="by"><svg viewBox="0 0 48 28" width="48" height="28" aria-hidden="true"><path d="M33 14 46 4q-4 10 0 20z" fill="#e9ab1c"/><ellipse cx="20" cy="14" rx="18" ry="12" fill="#ffc531"/><circle cx="11" cy="11" r="2.6" fill="#4a1d18"/><path d="M22 8q5 6 0 12" fill="none" stroke="#d98a00" stroke-width="2.5" stroke-linecap="round"/></svg>Fish 製作</p></section>
+<p class="how">試算僅供參考，非投資建議。怎麼算的：每月月初存入，獲利每年滾入一次，當年存入的錢按月數比例計算獲利。沒有扣手續費和稅。股市有漲有跌，這裡用每年固定的年化報酬率（含息）試算，等於假設配息都再投入，實際結果會不同，也可能虧損。退休提領是每月月初先領錢，剩下的繼續按月複利。每個計算機的算法不太一樣，結果有一點差距是正常的。</p><p class="by"><svg viewBox="0 0 48 28" width="48" height="28" aria-hidden="true"><path d="M33 14 46 4q-4 10 0 20z" fill="#e9ab1c"/><ellipse cx="20" cy="14" rx="18" ry="12" fill="#ffc531"/><circle cx="11" cy="11" r="2.6" fill="#4a1d18"/><path d="M22 8q5 6 0 12" fill="none" stroke="#d98a00" stroke-width="2.5" stroke-linecap="round"/></svg>Fish 製作</p></section>
 <script>{
 const $=i=>document.getElementById(i);
 const F=[
@@ -180,14 +181,14 @@ const W={comp:['複利','賺到的錢不拿出來，繼續放著一起賺。例�
  init:['起始金額','第一天就先放進去的一筆錢。沒有也沒關係，填 0 就可以。'],
  monthly:['定期定額','每個月固定投入一樣的金額，不管當時漲或跌。例如每月存 5,000 元，一年就投入 6 萬元。這裡假設每個月月初投入。'],
  years:['複利年數','錢放著不拿出來，讓它繼續長大的時間。同樣的條件，放越久，複利的效果越明顯。'],
- rate:['年化報酬率（含息）','把股價漲跌和配息都算進去，換算成「平均每年長大幾 %」。例如 10 年總共賺 100%，年化大約是 7.2%，不是 10%。含息是假設領到的配息都再投入，所以不用再另外加殖利率。股市每年都不一樣，也可能賠錢，這裡用的是固定的平均值。'],
+ rate:['年化報酬率（含息）','把股價漲跌和配息都算進去，換算成「平均每年長大幾 %」。例如 10 年總共賺 100%，年化大約是 7.2%，不是 10%。含息是假設領到的配息都再投入，所以不用再另外加殖利率。實際上不會每年都剛好賺這麼多，有些年還會賠錢，過去的成績也不代表未來。'],
  yld:['殖利率','一年領到的配息，占股價的幾 %。它只是報酬的一部分，已經包含在含息的報酬率裡，不要再加一次。'],
  infl:['通貨膨脹（通膨）','東西慢慢變貴，同樣的錢能買的變少。例如今天 100 元的便當，明年賣 102 元，通膨就是 2%。'],
  real:['購買力','把未來的錢，換算成今天能買多少東西。例如通膨 2%，20 年後的 149 元，大約只能買到今天 100 元的東西。'],
  asset:['標的','你投資的東西，例如一檔 ETF 或一支股票。不同標的的年化報酬率（含息）可能不一樣，這裡可以分開設定，再加在一起看。'],
  etf:['ETF','把一籃子股票或債券包在一起的基金，可以像股票一樣買賣。它一樣有漲有跌，也會收管理費用。'],
  wd:['退休提領','退休後，每個月從存好的錢裡拿一筆出來生活，剩下的繼續放著。'],
- fee:['手續費和稅','買賣投資時要付的費用。這裡沒有扣，所以實際拿到的通常會少一點。']},
+ fee:['手續費和稅','買賣要付手續費和交易稅，領配息也可能要繳所得稅和健保補充保費。這裡都沒有扣，所以實際拿到的通常會比較少，放越久、買賣越多次，差距越大。']},
  X={...Object.fromEntries(Object.entries(W).map(([k,v])=>[k,v[1]])),age:'你今年幾歲。用來算出時間到了以後，你會是幾歲。',goalAmt:'你想存到的總金額。填好後，會倒推每個月大約要存多少。',goalAge:'希望在幾歲時存到。離現在越久，每個月要存的通常越少。',wdRate:'退休後，還沒領出來的錢平均每年長大幾 %，一樣把配息算進去，不用再另外加殖利率。不想算獲利，可以填 0。',pfYears:'所有標的共用的時間。這裡的年數和最上面的計算分開，改了不會互相影響。',gap:'拿你填的年化報酬率（含息），往下和往上各加減幾 %，看看賺得比較少和比較多時差多少。'};
 $('dict').innerHTML=['comp','p','g','init','monthly','years','rate','yld','infl','real','asset','etf','wd','fee'].map(k=>`<div><dt>${W[k][0]}</dt><dd>${W[k][1]}</dd></div>`).join('');
 const field=f=>`<div class="f"><div class="lab"><label for="${f.id}">${f.n}</label><button type="button" class="q" data-t="${f.id}">${f.t}</button></div><div class="s"><button type="button" data-f="${f.id}" data-k="-1" aria-label="${f.t}減少">−</button><div class="box"><input id="${f.id}" type="text" inputmode="${f.int?'numeric':'decimal'}" autocomplete="off" aria-describedby="${f.id}-h"><span>${f.u}</span></div><button type="button" data-f="${f.id}" data-k="1" aria-label="${f.t}增加">+</button></div>${f.c?`<div class="c">${f.c.map(([v,t])=>`<button type="button" data-f="${f.id}" data-v="${v}">${t}</button>`).join('')}</div>`:''}<p class="bad" id="${f.id}-h"></p><p class="tell" id="${f.id}-t"></p></div>`;
@@ -232,7 +233,7 @@ const pn=(q,i)=>q.n.trim()||`標的 ${i+1}`;
 const pch=chart('psvg','ptip',()=>{if(!PF)return null;const Y=S.pfYears,T=$('pfsum').checked,L=PF.items;return{N:Y,mx:T?PF.v[Y]:Math.max(...L.map(q=>q.v[Y])),a0:S.age,R:58,marks:(x,y,W)=>L.map(q=>`<polyline points="${path(q.v,x,y).join(' ')}" fill="none" stroke="${PC[q.c]}" stroke-width="3" stroke-dasharray="${PD[q.c]}"/>`).join('')+(T?`<polyline points="${path(PF.v,x,y).join(' ')}" fill="none" stroke="#4a1d18" stroke-width="5" stroke-linejoin="round"/>`:'')+plab([...L.map(q=>({n:[...q.n].slice(0,5).join(''),v:q.v[Y]})),...(T?[{n:'加總',v:PF.v[Y]}]:[])],y,W),
  dots:i=>[...L.map(q=>q.v[i]),...(T?[PF.v[i]]:[])],head:i=>`${S.age+i} 歲，第 ${i} 年`,rows:i=>[...L.map(q=>[xe([...q.n].slice(0,6).join('')),q.v[i]]),['加總',PF.v[i]]]}});
 const pfUp=()=>{const Y=S.pfYears,L=P.map((q,i)=>{const d=calc({age:S.age,init:q.i,monthly:q.m,rate:q.r,years:Y,infl:0});return{...q,n:pn(q,i),v:d.map(z=>z.v),p:d.map(z=>z.p)}}),sum=k=>L[0][k].map((_,j)=>L.reduce((t,q)=>t+q[k][j],0));PF={items:L,v:sum('v'),p:sum('p')};
- const v=PF.v[Y],p=PF.p[Y];$('q1').textContent=`${L.length} 個標的，${Y} 年後，你 ${S.age+Y} 歲時總共會有`;$('q2').textContent=bt(v);$('q3').textContent=`自己存 ${bt(p)}，賺到 ${bt(Math.max(0,v-p))}。`+(S.infl?`用每年通膨 ${S.infl}% 估算，大約等於今天的 ${bt(v/(1+S.infl/100)**Y)}。`:'');
+ const v=PF.v[Y],p=PF.p[Y];$('q1').textContent=`${L.length} 個標的，${Y} 年後，你 ${S.age+Y} 歲時總共大約會有`;$('q2').textContent=bt(v);$('q3').textContent=`自己存 ${bt(p)}，賺到 ${bt(Math.max(0,v-p))}。`+(S.infl?`用每年通膨 ${S.infl}% 估算，大約等於今天的 ${bt(v/(1+S.infl/100)**Y)}。`:'');
  L.forEach((q,i)=>{const e=$('pv'+i);if(e)e.textContent=bt(q.v[Y])});document.querySelectorAll('.pvl').forEach(e=>e.textContent=`${Y} 年後會有`)};
 const cards=()=>{$('pfl').innerHTML=P.map((q,i)=>`<div class="pi" data-i="${i}"><div><svg viewBox="0 0 30 12" aria-hidden="true"><path d="M0 6h30" stroke="${PC[q.c]}" stroke-width="5" stroke-dasharray="${PD[q.c]}"/></svg><input class="nm" data-k="n" maxlength="12" autocomplete="off" aria-label="第 ${i+1} 個標的的名稱" placeholder="標的 ${i+1}" value="${xe(q.n)}">${P.length>1?`<button type="button" class="del" data-rm="${i}" aria-label="刪除第 ${i+1} 個標的">刪除</button>`:''}</div>
  <div class="pg">${[['i','先放多少（元）','numeric'],['m','每月存多少（元）','numeric'],['r','年化報酬率<span style="white-space:nowrap">（含息）%</span>','decimal']].map(([k,t,md])=>`<div><label for="pf-${k}${i}">${t}</label><input id="pf-${k}${i}" data-k="${k}" type="text" inputmode="${md}" autocomplete="off" value="${k==='r'?q.r:nf(q[k])}"></div>`).join('')}<div><p class="pvl"></p><b id="pv${i}"></b></div></div></div>`).join('');$('pfadd').hidden=P.length>=5;$('pfbad').textContent=''};
@@ -241,14 +242,14 @@ let plan=null;
 const adv=()=>{pfUp();const n=S.goalAge-S.age;plan=null;$('g3').textContent=$('g4').textContent='';
  if(n<1||n>60){$('g1').textContent='換個年齡試試';$('g2').textContent='—';$('g3').textContent=n<1?`目標年齡要比現在的 ${S.age} 歲大。`:`最多可以算 60 年，請填 ${S.age+60} 歲以下。`}
  else{const goal=S.goalAmt*(B.goalReal?(1+S.infl/100)**n:1),m=need(goal,n),M=Math.max(0,Math.ceil(m/100-1e-9)*100);
-  $('g1').textContent=`想在 ${S.goalAge} 歲存到 ${bt(S.goalAmt)}，`+(M?'每個月要存':'其實');$('g2').textContent=M?nf(M)+' 元':'不用再多存！';
+  $('g1').textContent=`想在 ${S.goalAge} 歲存到 ${bt(S.goalAmt)}，`+(M?'每個月大約要存':'其實');$('g2').textContent=M?nf(M)+' 元':'不用再多存！';
   const df=M-S.monthly;$('g3').textContent=!M?`一開始的 ${bt(S.init)}放 ${n} 年就會達到。`:df>0?`比你現在填的每月 ${nf(S.monthly)} 元，要多存 ${nf(df)} 元。`:df<0?`你現在填的每月 ${nf(S.monthly)} 元已經足夠。`:'和你現在填的每月金額一樣。';
-  $('g4').textContent=`用一開始放 ${bt(S.init)}、年化報酬率（含息）${S.rate}%、存 ${n} 年計算。`+(B.goalReal?`今天的 ${bt(S.goalAmt)}，到時大約是 ${bt(goal)}。`:'');if(M<=1e7)plan={monthly:M,years:n}}
+  $('g4').textContent=`用一開始放 ${bt(S.init)}、年化報酬率（含息）${S.rate}%、存 ${n} 年計算。`+(B.goalReal?`今天的 ${bt(S.goalAmt)}，到時大約是 ${bt(goal)}。`:'')+'實際報酬比較低的話，就要存更多。';if(M<=1e7)plan={monthly:M,years:n}}
  $('apply').hidden=!plan;
  const a=S.age+S.years,v=data[S.years].v,i=S.infl/100,q=(1+S.wdRate/100)**(1/12)-1,first=S.wd*(B.wdReal?(1+i)**S.years:1),cap=Math.max(100,a+20);let b=v,k=0,out=false;ret=[b];
  for(;k<(cap-a)*12;k++){const w=first*(B.wdReal?(1+i)**Math.floor(k/12):1);if(b<w){out=true;break}b=(b-w)*(1+q);if(k%12===11)ret.push(b)}
  if(out)ret.push(0);
- const yy=Math.floor(k/12),mm=k%12;$('r1').textContent=`${a} 歲退休時有 ${bt(v)}，`+(out?(k?'可以領到':'但是'):'而且');
+ const yy=Math.floor(k/12),mm=k%12;$('r1').textContent=`${a} 歲退休時有 ${bt(v)}，`+(out?(k?'大約可以領到':'但是'):'而且');
  $('r2').textContent=out?(k?`${a+yy} 歲${mm?` ${mm} 個月`:''}`:'不夠領第一個月'):`${cap} 歲還沒領完`;
  $('r3').textContent=(out?(k?`總共可以領 ${yy?yy+' 年':''}${mm?` ${mm} 個月`:''}。`:''):`那時還剩 ${bt(b)}。`)+(B.wdReal&&S.infl?`退休第一年每月實際領 ${nf(first)} 元，買得到的東西和今天的 ${nf(S.wd)} 元一樣多。`:`每月固定領 ${nf(S.wd)} 元。`);
  sce=[['較好',S.gap,'var(--pink)'],['一般',0,'#4a1d18'],['較差',-S.gap,'#2f86c9']].map(([n,g,c])=>{const rate=Math.round((S.rate+g)*100)/100;return{n,c,rate,a:calc({...S,rate}).map(d=>d.v)}});
@@ -256,13 +257,13 @@ const adv=()=>{pfUp();const n=S.goalAge-S.age;plan=null;$('g3').textContent=$('g
 const goals=[1e6,3e6,5e6,1e7,2e7,3e7,5e7,1e8,1e9,1e10];
 const coin=(x,y)=>`<ellipse cx="${x}" cy="${y+5}" rx="21" ry="8" fill="#d98a00"/><ellipse cx="${x}" cy="${y}" rx="21" ry="8" fill="#ffb91f"/><ellipse cx="${x}" cy="${y}" rx="13" ry="4" fill="#ffe27a"/>`;
 const render=()=>{data=calc(S);const d=data[S.years];
- $('lead').textContent=`${S.years} 年後，你 ${d.a} 歲時會有`;const[a,b]=big(d.v);$('big').innerHTML=`${a}<i>${b}</i>`;$('full').textContent=nf(d.v)+' 元';
+ $('lead').textContent=`${S.years} 年後，你 ${d.a} 歲時大約會有`;$('asm').textContent=`假設每年都${S.rate?`賺 ${S.rate}%`:'沒有獲利'}，沒扣手續費和稅`;const[a,b]=big(d.v);$('big').innerHTML=`${a}<i>${b}</i>`;$('full').textContent=nf(d.v)+' 元';
  $('barl').textContent=`${S.years} 年後會有`;$('barv').textContent=bt(d.v);
  $('dP').textContent=bt(d.p);$('dG').textContent=bt(d.g);$('dR').textContent=bt(d.r);$('mp').style.flex=d.p||1;$('mg').style.flex=d.g;$('mg').hidden=!d.g;
  $('rh').textContent=S.infl?`用每年漲 ${S.infl}% 估算`:'目前沒有計算通膨';
  if(sel!==null&&sel>=S.years)sel=null;const c=data.find(q=>q.y&&q.g>q.p),ms=goals.map(g=>[data.find((q,i)=>i&&q.v>=g&&data[i-1].v<g),'破 '+bt(g).replace(/ |元/g,'')]).filter(m=>m[0]);if(c)ms.push([c,'賺的比存的多']);
  $('miles').innerHTML=ms.sort((a,b)=>a[0].y-b[0].y).map(([q,t])=>`<button type="button" data-y="${q.y}">${q.a} 歲，${t}</button>`).join('');look();
- $('years-t').textContent=`存到你 ${d.a} 歲。`;$('monthly-t').textContent=S.monthly?`一年會存 ${bt(S.monthly*12)}。`:'';$('rate-t').textContent='不確定的話，可以多試幾個數字比較看看。';
+ $('years-t').textContent=`存到你 ${d.a} 歲。`;$('monthly-t').textContent=S.monthly?`一年會存 ${bt(S.monthly*12)}。`:'';$('rate-t').textContent=S.rate>=10?'長期平均每年都這麼高並不容易，也試試低一點的數字，看看差多少。':'不確定的話，可以多試幾個數字比較看看。';
  $('infl-t').textContent=S.infl?`今天 100 元的便當，${S.years} 年後大約要 ${nf(100*(1+S.infl/100)**S.years)} 元。`:'';marks();
  $('rows').innerHTML=data.map((q,i)=>{const m=i&&goals.filter(g=>q.v>=g&&data[i-1].v<g).pop();return`<details><summary><span>${q.y?`第 ${q.y} 年，${q.a} 歲`:`現在，${q.a} 歲`}${m?`<em>破 ${bt(m).replace(/ |元/g,'')}！</em>`:''}</span><span class="r">${q.y?'這年賺':'起始金額'}</span><b>${bt(q.v)}</b><b class="r">${q.y?bt(q.e):''}</b><i></i></summary><dl><dt>總共</dt><dd>${nf(q.v)} 元</dd><dt>這年賺</dt><dd>${nf(q.e)} 元</dd><dt>自己存的</dt><dd>${nf(q.p)} 元</dd><dt>累積賺到</dt><dd>${nf(q.g)} 元</dd><dt>扣掉通膨後</dt><dd>${nf(q.r)} 元</dd></dl></details>`}).join('');
  const k=Math.min(1,Math.max(0,(Math.log10(d.v+1)-4)/4.5));$('body').style.transform=`scale(${.72+.26*k})`;
@@ -305,7 +306,7 @@ $('wipe').addEventListener('click',()=>{readS();const old=state(),oa=act,os=save
 const day=()=>{const d=new Date();return`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
 const HEAD=['年齡','第幾年','自己存的（累積）','賺到的（累積）','這年賺的','總資產','扣掉通膨後','我的實際金額（自己填）','和試算差多少'];
 const pfOn=()=>pfSeen||S.pfYears!==20||pj(P)!==pj(DEF()),pfSet=()=>[['標的','先放（元）','每月存（元）','年化報酬率（含息，%）','自己存的（累積）','賺到的（累積）',`${S.pfYears} 年後總共`],...PF.items.map(q=>{const v=q.v[S.pfYears],p=q.p[S.pfYears];return[q.n,q.i,q.m,q.r,p,Math.max(0,Math.round(v)-p),Math.round(v)]}),['加總',...['i','m'].map(k=>P.reduce((t,q)=>t+q[k],0)),'',PF.p[S.pfYears],Math.max(0,Math.round(PF.v[S.pfYears])-PF.p[S.pfYears]),Math.round(PF.v[S.pfYears])]],pfYr=()=>[['年齡','第幾年',...PF.items.map(q=>q.n),'加總'],...PF.v.map((v,i)=>[S.age+i,i,...PF.items.map(q=>Math.round(q.v[i])),Math.round(v)])];
-const summary=()=>{const d=data[S.years];return[['Fish 的股市複利試算',day()],[],['我的設定'],...F.map(f=>[f.t.endsWith('）')?f.t.replace(/）$/,`，${f.u}）`):`${f.t}（${f.u}）`,S[f.id]]),[],['試算結果'],[`${d.a} 歲時的總資產（元）`,Math.round(d.v)],['自己存的錢（元）',Math.round(d.p)],['錢幫你賺的錢（元）',Math.round(d.g)],['扣掉通膨後的購買力（元）',Math.round(d.r)],[],['進階試算'],['存到目標',$('g1').textContent+' '+$('g2').textContent],['退休提領',$('r1').textContent+' '+$('r2').textContent],['提領說明',$('r3').textContent],[],['說明','每月月初存入，獲利每年滾入一次，未扣手續費和稅。試算僅供參考，非投資建議。'],['製作','Fish']]};
+const summary=()=>{const d=data[S.years];return[['Fish 的股市複利試算',day()],[],['我的設定'],...F.map(f=>[f.t.endsWith('）')?f.t.replace(/）$/,`，${f.u}）`):`${f.t}（${f.u}）`,S[f.id]]),[],['試算結果'],[`${d.a} 歲時的總資產（元）`,Math.round(d.v)],['自己存的錢（元）',Math.round(d.p)],['錢幫你賺的錢（元）',Math.round(d.g)],['扣掉通膨後的購買力（元）',Math.round(d.r)],[],['進階試算'],['存到目標',$('g1').textContent+' '+$('g2').textContent],['退休提領',$('r1').textContent+' '+$('r2').textContent],['提領說明',$('r3').textContent],[],['說明','每月月初存入，獲利每年滾入一次，未扣手續費和稅。報酬率是每年固定的假設，不是預測，也可能虧損。試算僅供參考，非投資建議。'],['製作','Fish']]};
 const yearly=()=>data.map(q=>[q.a,q.y,...[q.p,q.g,q.e,q.v,q.r].map(Math.round)]);
 const tsv=()=>[...summary(),[],['每年明細'],HEAD.slice(0,8),...yearly(),[],['好壞比較'],['年齡',...[...sce].reverse().map(q=>`${q.n}（年化含息 ${q.rate}%）`)],...sce[0].a.map((_,i)=>[S.age+i,...[...sce].reverse().map(q=>Math.round(q.a[i]))]),[],['退休提領'],['年齡','剩餘金額'],...ret.map((v,i)=>[S.age+S.years+i,Math.round(v)]),...(pfOn()?[[],['多檔一起算'],...pfSet(),[],...pfYr()]:[])].map(r=>r.map(c=>typeof c==='number'?String(c):String(c??'').replace(/[\t\r\n]+/g,' ').replace(/^\s*[=+\-@"＝＋－＠]/,"'$&")).join('\t')).join('\n');
 const xe=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[c]));
@@ -345,14 +346,14 @@ const pic=async(pf)=>{const nI=pf?PF.items.length:0,W=600,H=pf?900+nI*34:980,k=2
  const ink=cs.getPropertyValue('--ink').trim(),soft=cs.getPropertyValue('--soft').trim(),pk=cs.getPropertyValue('--pink').trim(),bl=cs.getPropertyValue('--blue').trim();
  g.fillStyle=cs.getPropertyValue('--bg');g.fillRect(0,0,W,H);T('Fish 的股市複利試算',30,54,30,'#fff');T(pf?`${nI} 個標的，一起放 ${S.pfYears} 年`:`每月存 ${bt(S.monthly)}，放 ${S.years} 年`,30,88,19,'#fff');
  const cat=$('pig').cloneNode(true);cat.setAttribute('xmlns','http://www.w3.org/2000/svg');cat.setAttribute('width',640);cat.setAttribute('height',472);cat.querySelector('#body').style.transformOrigin='160px 214px';cat.querySelector('#drop').remove();await im(V(new XMLSerializer().serializeToString(cat)),358,14,212,156);
- box(20,160,560,170,28,'#fff');const Y=pf?S.pfYears:S.years,tv=pf?PF.v[Y]:d.v;T(`${Y} 年後，${S.age+Y} 歲時會有`,300,200,20,ink,'center');T(bt(tv),300,262,56,ink,'center');T(`${nf(tv)} 元`,300,302,17,soft,'center');
+ box(20,160,560,170,28,'#fff');const Y=pf?S.pfYears:S.years,tv=pf?PF.v[Y]:d.v;T(`${Y} 年後，${S.age+Y} 歲時大約會有`,300,200,20,ink,'center');T(bt(tv),300,262,56,ink,'center');T(`${nf(tv)} 元`,300,302,17,soft,'center');
  box(20,344,560,440,28,'#fff');T(pf?'每個標的的變化':['錢會怎麼長大','每年增加多少','賺的占比'][view],44,384,22,ink);
  const lab=[$('k1').textContent,$('k2').textContent];g.font=`16px ${FF}`;let lx=556;if(!pf)for(const[i,c]of[[1,pk],[0,bl]]){const w=g.measureText(lab[i]).width;T(lab[i],lx-w,383,16,ink);box(lx-w-20,370,14,14,7,c);lx-=w+38}
  const svg=V((pf?pch:main).draw(530,370)),doc=new DOMParser().parseFromString(`<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="740" viewBox="0 0 530 370">${svg}</svg>`,'image/svg+xml'),tx=[...doc.querySelectorAll('text')];tx.forEach(t=>t.remove());await im(new XMLSerializer().serializeToString(doc),35,400,530,370);
  tx.forEach(t=>T(t.textContent,35+ +t.getAttribute('x')+ +(t.getAttribute('dx')||0),400+ +t.getAttribute('y'),14,soft,{end:'right',middle:'center'}[t.getAttribute('text-anchor')]||'left'));
- if(pf){box(20,798,560,nI*34+30,28,'#fff');PF.items.forEach((q,i)=>{const y=832+i*34;g.strokeStyle=PC[q.c];g.lineWidth=5;g.setLineDash(PD[q.c]?PD[q.c].split(' ').map(Number):[]);g.beginPath();g.moveTo(44,y-6);g.lineTo(76,y-6);g.stroke();T(q.n,88,y,17,ink);T(`年化含息 ${q.r}%`,390,y,16,soft,'right');T(bt(q.v[Y]),556,y,18,ink,'right')});T('Fish 製作，試算僅供參考，非投資建議',300,H-28,16,'#fff','center');return cv}
+ if(pf){box(20,798,560,nI*34+30,28,'#fff');PF.items.forEach((q,i)=>{const y=832+i*34;g.strokeStyle=PC[q.c];g.lineWidth=5;g.setLineDash(PD[q.c]?PD[q.c].split(' ').map(Number):[]);g.beginPath();g.moveTo(44,y-6);g.lineTo(76,y-6);g.stroke();T(q.n,88,y,17,ink);T(`年化含息 ${q.r}%`,390,y,16,soft,'right');T(bt(q.v[Y]),556,y,18,ink,'right')});T('Fish 製作，沒扣手續費和稅，試算僅供參考，非投資建議',300,H-28,16,'#fff','center');return cv}
  box(20,798,560,122,28,'#fff');[['自己存的',d.p],['賺到的',d.g],['扣掉通膨後',d.r]].forEach(([n,v],i)=>{T(n,115+i*185,836,17,soft,'center');T(bt(v),115+i*185,866,24,ink,'center')});T(`先放 ${bt(S.init)}，年化報酬率（含息）${S.rate}%，通膨 ${S.infl}%`,300,902,16,soft,'center');
- T('Fish 製作，試算僅供參考，非投資建議',300,952,16,'#fff','center');return cv};
+ T('Fish 製作，沒扣手續費和稅，試算僅供參考，非投資建議',300,952,16,'#fff','center');return cv};
 let dl=null,job=0;const own=!window.claude&&self===top;
 const wait=(p,ms)=>new Promise((ok,no)=>{const t=setTimeout(()=>no(new Error('timeout')),ms);Promise.resolve(p).then(v=>{clearTimeout(t);ok(v)},e=>{clearTimeout(t);no(e)})});
 const names=()=>{const can=dl||own;$('xls').textContent=can?'下載 Excel':'複製表格到 Excel';$('png').textContent=$('pfpng').textContent=can?'下載圖表圖片':'產生圖表圖片'};names();
